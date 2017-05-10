@@ -29,7 +29,7 @@ The model for this feature could look like that:
         $(function () {
         //all the parent dropdowns are marked with parentDd class
         $(".parentDd").change(function () {
-            //If all the values are set and valid, set hidden inputs value
+            //If all the values are set and valid, set hidden input value
             if ($("#SelectedMake").val() && $("#SelectedYear").val()) {
                 $("#makeYearHidden").val(1);
             }
