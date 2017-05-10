@@ -55,7 +55,7 @@ This control could be achieved by setting up `options` parameter of the helper a
 
 * **_public string OnCompleteGetData { get; set; }_** - Gets or sets the JavaScript function to call when get data request is completed (both in case of success and failure). One of the possible usages could be showing a spinner while the data is loaded (through BeforeSend event handler) and hiding it inside OnCompleteGetData handler which will be executed bot in case of success and failure.
 
-* **_public string OnFailureGetData { get; set; }_** - Gets or sets the JavaScript function to call if get data request results with failure. Function receives as an argument error
+* **_public string OnFailureGetData { get; set; }_** - Gets or sets the JavaScript function to call if get data request results with failure. The function receives the following parameters: responseText, responseStatus, statusText
 
 * **_public string OnSuccessGetData { get; set; }_** - Gets or sets the JavaScript function to call after the data is successfully loaded. The function gets as an argument an array of objects that was received from the server. This function could be used to modify the loaded data before it is passed to fill the drop down. The format of the data should remain the same.
 
