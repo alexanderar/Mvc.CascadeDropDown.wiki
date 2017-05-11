@@ -47,8 +47,6 @@ The model for this feature could look like that:
 
     </script>
 
-
-
     @using (Html.BeginForm("ChooseCar", "Home", FormMethod.Post))
     {
       <div class="form-horizontal">
@@ -91,9 +89,9 @@ Controller:
 
 ## Explanation:
 
-* In order to get this working we need to create a hidden input that will trigger the changes in cascading dropdown. Its value should be updated each time that one of the parent dropdowns changes and it should be set to something other than null only when all parent dropdowns are set. **In order to reload cascading dropdown, hidden input should trigger a `change` event by using `dispatchEvent` method ( jQuery trigger("change") won't work ).**
+* In order to get this working we need to create a hidden input (`#makeYearHidden`) that will trigger the changes in cascading dropdown. Its value should be updated each time that one of the parent dropdowns(`#SelectedMake` and `#SelectedYear`) changes and it should be set to something other than null only when all parent dropdowns are set. **In order to reload cascading dropdown, hidden input should trigger a `change` event by using `dispatchEvent` method ( jQuery trigger("change") won't work ).**
 
-* In order to send multiple values to the server we need to set `CascadeDropDownOptions.BeforeSend` callback so it could be used to modify the data. in the example it is set to    
+* For sending multiple values to the server we need to set `CascadeDropDownOptions.BeforeSend` callback to the function that will be used to modify the data before it is sent. This is exactly what `beforeSendData` function does in our case:
 
       function beforeSendData(data) {
         return {
@@ -101,7 +99,8 @@ Controller:
             year: $("#SelectedYear").val()
         }
       }
-    That replaces the data that is sent to server with values of `SelectedMake` and `SelectedYear` parent dropdowns.
+
+    The function replaces the data that is sent to server with values of `SelectedMake` and `SelectedYear` parent dropdowns.
 
 * Since hidden input is the one that triggers cascading dropdown, `CascadingDropDownListFor.triggeredByPropertyWithId` value should be set to the hidden input id (`makeYearHidden` in the example)
 
