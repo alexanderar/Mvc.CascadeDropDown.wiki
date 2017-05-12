@@ -36,12 +36,8 @@ The model for this feature could look like that:
             else {
                 $("#makeYearHidden").val(null);
             }
-
             //Notify cascading dropdown about changes.
-            //Will not work without dispatchEvent
-            var evt = document.createEvent("HTMLEvents");
-            evt.initEvent("change", false, true);
-            $("#makeYearHidden")[0].dispatchEvent(evt);
+            $("#makeYearHidden").trigger("change");           
         })
     })
 
@@ -89,7 +85,7 @@ Controller:
 
 ## Explanation:
 
-* In order to get this working we need to create a hidden input (`#makeYearHidden`) that will trigger the changes in cascading dropdown. Its value should be updated each time that one of the parent dropdowns(`#SelectedMake` and `#SelectedYear`) changes and it should be set to something other than null only when all parent dropdowns are set. **In order to reload cascading dropdown, hidden input should trigger a `change` event by using `dispatchEvent` method ( jQuery trigger("change") won't work ).**
+* In order to get this working we need to create a hidden input (`#makeYearHidden`) that will trigger the changes in cascading dropdown. Its value should be updated each time that one of the parent dropdowns(`#SelectedMake` and `#SelectedYear`) changes and it should be set to something other than null only when all parent dropdowns are set. **In order to reload cascading dropdown, hidden input should trigger a `change` event**
 
 * For sending multiple values to the server we need to set `CascadeDropDownOptions.BeforeSend` callback to the function that will be used to modify the data before it is sent. This is exactly what `beforeSendData` function does in our case:
 
