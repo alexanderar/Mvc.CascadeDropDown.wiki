@@ -42,8 +42,7 @@ This control could be achieved by setting up `options` parameter of the helper a
                                     HttpMethod = "post",
                                     OnCompleteGetData = "onComplete",
                                     OnFailureGetData = "onFailure",
-                                    OnSuccessGetData = "onSuccess",
-                                    EnableMinification = true
+                                    OnSuccessGetData = "onSuccess"
                                 }) 
 
 
@@ -58,5 +57,3 @@ This control could be achieved by setting up `options` parameter of the helper a
 * **_public string OnFailureGetData { get; set; }_** - Gets or sets the JavaScript function to call if get data request results with failure. The function receives the following parameters: responseText, responseStatus, statusText
 
 * **_public string OnSuccessGetData { get; set; }_** - Gets or sets the JavaScript function to call after the data is successfully loaded. The function gets as an argument an array of objects that was received from the server. This function could be used to modify the loaded data before it is passed to fill the drop down. The format of the data should remain the same.
-
-* **_public bool EnableMinification { get; set; }_** - Gets or sets the value that indicates whether generated JS should be minified(false by default). For each cascading dropdown the helper generates 2.91KB of javascript (without applying compression). By setting this option to true, the helper will minify the generated script in runtime(by using [WebMarkupMin](https://github.com/Taritsyn/WebMarkupMin) and [NUglify](https://github.com/xoofx/NUglify) libraries) which will reduce the size of the generated script to 1.25KB (about 58% less then non minified version). It takes about 1-2ms to perform the minification without heavily affecting CPU usage. When GZip or Deflate compression are used, there is no significant difference between minified and full versions of the script. Some possible use-cases for enabling minification could be multiple cascading dropdowns on the page or when the page could be generated once and cached (for example by using OutputCache)
